@@ -536,7 +536,7 @@ let large_oid () =
        ObjectIdentifier('1.1' + ('.1' * (1 << 20)).dump()
    *)
   let encoded =
-    "\x06\x83\x10\x00\x01\x29" ^ (String.init (1 lsl 20) (fun _ -> '\x01'))
+    oid |> Asn.encode codec
   in
   let actual = encoded |> Asn.decode codec in
   let testable_oid = testable ~pp:Asn.OID.pp () in

@@ -5,7 +5,7 @@ val lex_compare : string -> string -> int
 
 type t
 
-val immediate : int -> (int -> bytes -> unit) -> t
+val immediate : int -> (int -> bytes -> (unit -> unit) -> unit) -> t
 
 val len    : t -> int
 val empty  : t

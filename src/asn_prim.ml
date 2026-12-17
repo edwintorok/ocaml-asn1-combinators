@@ -182,9 +182,11 @@ struct
 
   let to_writer (unused, buf) =
     let size = String.length buf in
-    let write off buf' =
+    let write off buf' k =
       Bytes.set_uint8 buf' off unused;
-      Bytes.blit_string buf 0 buf' (off + 1) size in
+      Bytes.blit_string buf 0 buf' (off + 1) size;
+      k ()
+    in
     Writer.immediate (size + 1) write
 
   let to_array (unused, cs) =
