@@ -267,11 +267,10 @@ module OID = struct
     let cons x = function [] -> [x] | xs -> x lor 0x80 :: xs in
     let rec component xs x =
       if x < 0x80 then cons x xs
-      else component (cons (x land 0x7f) xs) (x lsr 7)
-    and values = function
-      | []    -> Writer.empty
-      | v::vs -> Writer.(of_list (component [] v) <+> values vs) in
-    Writer.(of_byte (v1 * 40 + v2) <+> values vs)
+      else (component[@tailcall]) (cons (x land 0x7f) xs) (x lsr 7)
+    in
+    List.fold_left (fun acc w -> Writer.(acc <+> of_list (component [] w)))
+      (Writer.of_byte (v1 * 40 + v2)) vs
 
   let random () =
     Random.( base (int 3) (int 40) <|| replicate_l (int 10) random_int )
